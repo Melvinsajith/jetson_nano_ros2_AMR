@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.5)
+project(jetson_amr)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch urdf DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/odom_node.py DESTINATION lib/${PROJECT_NAME})
+ament_package()
