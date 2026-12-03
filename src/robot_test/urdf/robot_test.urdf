@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot name="robot_test">
+  <material name="chassis_blue"><color rgba="0.13 0.42 0.70 1"/></material>
+  <material name="front_orange"><color rgba="1 0.48 0.09 1"/></material>
+  <material name="imu_green"><color rgba="0.20 0.70 0.42 1"/></material>
+  <link name="base_link">
+    <visual name="chassis">
+      <geometry><box size="0.30 0.20 0.08"/></geometry>
+      <material name="chassis_blue"/>
+    </visual>
+    <visual name="front_marker">
+      <origin xyz="0.153 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.008 0.14 0.048"/></geometry>
+      <material name="front_orange"/>
+    </visual>
+  </link>
+  <link name="imu_link">
+    <visual>
+      <geometry><box size="0.04 0.033 0.013"/></geometry>
+      <material name="imu_green"/>
+    </visual>
+  </link>
+  <joint name="imu_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.035 0 0.047" rpy="0 0 0"/>
+  </joint>
+</robot>
